@@ -21,4 +21,35 @@ Mode 1          | Mode 2
 
 ### How does policy-discovery engine gets data?
 
+There are two models
+1. For Pure VM model (without kvm-service): The data would be retrieved from relay services directly.
+2. With kvm-service: The data would be retrieved from feeder-service. Feeder-service adds up additional labels, tags that enables multi-VM policy-discovery.
+
 ### How would the policy data for VMs be stored in MySQL?
+
+#### For KubeArmor (System policies)
+
+Currently for k8s based deployments we keep the information in `workload_process_fileset` table that has following structure:
+
+Field Name    | k8s    | VMs | kvm-service
+:------------:|:------:|:----:|:---------:|
+clusterName   | actual | default | actual (option to use instance-group as clustername)
+namespace     | actual | default | default
+containerName | actual | default | default
+labels        | actual | none | actual (instance-id, instance-group, tags are sent from feeder-service)
+::            | ::     | :: | ::
+
+#### For Cilium (Network policies)
+TODO
+
+# Tasklist
+
+- [ ] policy discovery for kubearmor on pure VMs
+- [ ] policy discovery for Cilium on pure VMs
+- [ ] policy discovery for kubearmor with kvm-service
+- [ ] policy discovery for Cilium with kvm-service
+- [ ] Documentation for pure VMs
+- [ ] Documentation for pure kvm-service
+- [ ] Integrated-tests for pure VMs
+- [ ] Integrated-tests for pure kvm-service
+- [ ] Tracking only processes of interest
