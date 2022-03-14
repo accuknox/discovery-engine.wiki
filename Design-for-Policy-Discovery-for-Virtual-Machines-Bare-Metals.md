@@ -53,3 +53,6 @@ TODO
 - [ ] Integrated-tests for pure VMs
 - [ ] Integrated-tests for pure kvm-service
 - [ ] Tracking only processes of interest
+
+## Open points
+- [ ] currently we wont support logs coming from hybrid deployment.
